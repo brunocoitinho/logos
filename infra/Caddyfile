@@ -13,3 +13,7 @@
 		-Server
 	}
 }
+
+# Sites de outros projetos da VPS (ex.: Estoque Central), montados de /opt/caddy-sites.
+# A rede Docker "edge" precisa existir antes: docker network create edge
+import /etc/caddy/sites/*.caddy
