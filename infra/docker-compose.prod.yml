@@ -72,8 +72,20 @@ services:
       # Certificados do Let's Encrypt persistem entre reinícios.
       - caddy-data:/data
       - caddy-config:/config
+      # Sites de outros projetos da mesma VPS (ex.: Estoque Central em /opt/ec), que
+      # o Caddyfile importa. A pasta só recebe arquivos .caddy de cada projeto.
+      - /opt/caddy-sites:/etc/caddy/sites:ro
+    networks:
+      - default
+      # Rede compartilhada por onde o Caddy alcança as APIs dos outros projetos.
+      - edge
     depends_on:
       - api
+
+networks:
+  edge:
+    external: true
+    name: edge
 
 volumes:
   mysql-data:
