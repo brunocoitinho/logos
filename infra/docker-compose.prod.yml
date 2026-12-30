@@ -64,9 +64,11 @@ services:
     environment:
       API_DOMAIN: ${API_DOMAIN:?defina API_DOMAIN no .env}
     ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
+      # Só no IP público: o Tailscale da VPS usa a 443 no IP privado dele. Com 0.0.0.0, o
+      # Caddy não sobe se o Tailscale iniciar antes do Docker.
+      - "179.199.141.47:80:80"
+      - "179.199.141.47:443:443"
+      - "179.199.141.47:443:443/udp"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       # Certificados do Let's Encrypt persistem entre reinícios.
